@@ -1,0 +1,48 @@
+<div style="max-width:600px;margin:auto;text-align:center;font-family:Arial, sans-serif;">
+  <h2>Create Your Certificate</h2>
+
+  <input 
+    type="text" 
+    id="nameInput" 
+    placeholder="Enter your name"
+    style="padding:10px;width:80%;margin-bottom:10px;font-size:16px;"
+  />
+
+  <br>
+  <button onclick="generateCert()" style="padding:10px 20px;font-size:16px;">
+    Generate Certificate
+  </button>
+
+  <div id="certificate" style="
+    display:none;
+    margin-top:20px;
+    padding:30px;
+    border:5px solid #333;
+    background:#fdfdfd;
+  ">
+    <h1 style="margin-bottom:10px;">Certificate of Achievement</h1>
+    <p>This certifies that</p>
+    <h2 id="certName" style="margin:15px 0;"></h2>
+    <p>has successfully completed</p>
+    <h3>Your Program Name</h3>
+    <p style="margin-top:20px;">Date: <span id="date"></span></p>
+  </div>
+</div>
+
+<script>
+function generateCert() {
+  const name = document.getElementById("nameInput").value;
+  if (!name) {
+    alert("Please enter a name");
+    return;
+  }
+
+  document.getElementById("certName").innerText = name;
+
+  const today = new Date();
+  document.getElementById("date").innerText = today.toLocaleDateString();
+
+  document.getElementById("certificate").style.display = "block";
+}
+</script>
+``
